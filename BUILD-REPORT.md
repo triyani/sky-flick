@@ -103,8 +103,54 @@ network at all, gives strangers a reason to care about each other's scores
 and a reason to queue again; the name entry is capped at 12 characters so it
 takes five seconds, not a conversation.
 
-## TODO — JetBrains tooling note
+## JetBrains tooling note (what was actually used — 2 Dec 2026)
 
-[TODO — to be filled in by the parent agent: which JetBrains tools were used
-to build Sky Flick (e.g. IntelliJ IDEA / Junie / Kiro) and how they shaped
-the build. This section is intentionally left blank in this report.]
+**IntelliJ IDEA 2025.3 (unified product, free tier) — genuinely used.**
+Installed from JetBrains' official release feed
+(`download.jetbrains.com/idea/idea-2025.3.tar.gz`, SHA-256 verified
+`13f4174b…`, 1,515,485,267 bytes) to `~/opt/jetbrains/idea-IU-253.28294.334/`
+and run under Xvfb on this VM. The project was opened in the IDE (not just
+claimed): the IDE indexed it, showed the full project tree with Git
+integration, `src/lib/game.ts` was opened in the editor with syntax
+highlighting, and the test suite was run from the IDE's own integrated
+terminal — `npm run test`, **19 passed (19)**, visible in the IDE — followed
+by `npm run build` from the same terminal. The IDE generated the `.idea`
+folder itself on project open/save: `misc.xml`, `modules.xml`,
+`sky-flick.iml` (module `sky-flick`), `vcs.xml`, plus its own default
+`.idea/.gitignore` (which ignores the user-local `workspace.xml`). All of
+these are committed in this repo as the JetBrains-usage evidence the
+hackathon asks for. No files inside `.idea` were hand-written.
+
+Two verified free-tier limits, stated plainly:
+- The **npm run-configuration type does not exist in the free tier** — the
+  IDE's "Add New Configuration" list was searched for "npm" and returned
+  "Nothing to show". `com.intellij.modules.ultimate` is disabled in the
+  free tier and the IDE re-disables it on launch without a licence/trial.
+  Tests/builds were therefore run from the IDE's integrated terminal, not
+  from an npm run configuration. (A Shell Script run configuration was
+  started but not finished; no run configuration is committed.)
+- The IDE needed one system library the VM lacked (`libXtst.so.6`,
+  installed via apt) and its first-run User Agreement / Data Sharing
+  dialogs were answered in the IDE itself (agreement accepted, data
+  sharing set to "Don't Send" via the relaunch flag
+  `-Djb.consents.confirmation.enabled=false` after the first attempt
+  stalled on the dialog).
+
+**Junie CLI 26.11.4 (4231.3) — installed and verified, but NOT used for
+coding: blocked on authentication.** Installed from the official installer
+(`junie.jetbrains.com/install.sh`) to `~/.local/bin/junie`;
+`junie --version` works. But every Junie task refuses to run without
+auth: "Cannot find authorization. Please authenticate before running
+Junie" — it needs a JetBrains-account token from
+`junie.jetbrains.com/cli` (or an API key). No JetBrains account exists
+for this project yet, and no token was available, so **no Junie coding
+task was run and no `.junie` folder exists**. This is a blocker for the
+"Best AI-Powered Workflow Story" bonus ($1,000) only if the story is
+meant to be about Junie; the main entry's JetBrains evidence is the
+IntelliJ IDEA usage above. Unblocking Junie needs aylin (or whoever
+holds the Devpost account) to create a free JetBrains account and
+generate a CLI token — the hackathon registration itself also issues
+All Products Pack + AI Ultimate codes by email within 5 business days,
+which would unlock the Ultimate features (including the npm run
+configuration type) as well. Nothing about Junie is claimed beyond
+what is written here.
