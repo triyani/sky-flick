@@ -50,7 +50,7 @@ export default function Arena({ onEnd }: ArenaProps) {
     targets: [],
     score: 0,
     combo: 0,
-    multiplier: 1,
+    multiplier: multiplierForCombo(0),
     timeLeft: ROUND_DURATION_MS,
   })
 
@@ -118,9 +118,10 @@ export default function Arena({ onEnd }: ArenaProps) {
         </div>
         <div className="hud-combo">
           <span className="hud-label">Combo</span>
-          <span className="hud-value">
-            {view.combo > 0 ? `×${view.multiplier} · ${view.combo}` : '—'}
-          </span>
+          <div className="hud-combo-values">
+            <span className="hud-multiplier">×{view.multiplier}</span>
+            <span className="hud-value">{view.combo}</span>
+          </div>
         </div>
         <div className="hud-time">
           <span className="hud-label">Time</span>

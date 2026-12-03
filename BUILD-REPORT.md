@@ -136,21 +136,21 @@ Two verified free-tier limits, stated plainly:
   `-Djb.consents.confirmation.enabled=false` after the first attempt
   stalled on the dialog).
 
-**Junie CLI 26.11.4 (4231.3) — installed and verified, but NOT used for
-coding: blocked on authentication.** Installed from the official installer
-(`junie.jetbrains.com/install.sh`) to `~/.local/bin/junie`;
-`junie --version` works. But every Junie task refuses to run without
-auth: "Cannot find authorization. Please authenticate before running
-Junie" — it needs a JetBrains-account token from
-`junie.jetbrains.com/cli` (or an API key). No JetBrains account exists
-for this project yet, and no token was available, so **no Junie coding
-task was run and no `.junie` folder exists**. This is a blocker for the
-"Best AI-Powered Workflow Story" bonus ($1,000) only if the story is
-meant to be about Junie; the main entry's JetBrains evidence is the
-IntelliJ IDEA usage above. Unblocking Junie needs aylin (or whoever
-holds the Devpost account) to create a free JetBrains account and
-generate a CLI token — the hackathon registration itself also issues
-All Products Pack + AI Ultimate codes by email within 5 business days,
-which would unlock the Ultimate features (including the npm run
-configuration type) as well. Nothing about Junie is claimed beyond
-what is written here.
+**Junie CLI 26.11.4 (4231.3) — genuinely used for a coding task on
+3 Dec 2026.** Installed from the official installer
+(`junie.jetbrains.com/install.sh`) to `~/.local/bin/junie`. A JetBrains
+account was created on 2 Dec and the hackathon's All Products Pack +
+AI Ultimate codes were redeemed on 3 Dec. Junie's task: turn the combo
+multiplier in the HUD into a distinct ×1–×5 badge while keeping the
+combo count visible and gameplay unchanged, reusing
+`multiplierForCombo`. Junie inspected the repo, edited
+`src/components/Arena.tsx` and `src/styles.css`, then ran `npm test`
+(19 passed) and `npm run build` (succeeded) itself; the result was
+independently re-verified before committing. Getting there took three
+attempts, stated plainly: the 2 Dec run timed out against the model
+service with no files changed, and the first 3 Dec retry failed TLS
+certificate validation in Junie's bundled runtime until the local CA
+bundle was re-imported into its truststore — after which the same task
+completed in about 90 seconds. No `.junie` folder was created by the
+CLI run; the evidence is this note plus the commit containing Junie's
+change.

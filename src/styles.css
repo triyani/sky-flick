@@ -371,6 +371,25 @@ input {
   color: var(--amber-light);
 }
 
+.hud-combo-values {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+}
+
+.hud-multiplier {
+  padding: 2px 8px;
+  background: var(--amber-light);
+  border-radius: 999px;
+  color: var(--sky-bg);
+  font-size: 1.1rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
 .timer-bar {
   height: 10px;
   background: var(--sky-bg-2);
